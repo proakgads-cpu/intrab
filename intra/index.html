@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08120f">
+  <meta name="description" content="Intra Day Bulls — తెలుగులో స్టాక్ మార్కెట్ విద్య, మార్కెట్ అవగాహన మరియు ప్రాథమిక చార్ట్ లెర్నింగ్.">
+  <title>Intra Day Bulls | Stock Market Education</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1508070817878154');
+  fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1508070817878154&ev=PageView&noscript=1"
+    alt="">
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08120f;
+      --panel: rgba(16, 33, 27, .82);
+      --text: #f4f8f5;
+      --muted: #a9bbb2;
+      --green: #b9f27c;
+      --line: rgba(222, 244, 230, .13);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: max(14px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(105, 166, 95, .18), transparent 38%),
+        radial-gradient(ellipse at 90% 85%, rgba(42, 119, 89, .17), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: min(100%, 430px);
+      max-height: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 2.2svh, 17px);
+      padding: clamp(18px, 4.5svh, 32px) clamp(18px, 5vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(20, 41, 32, .91), rgba(10, 22, 18, .88));
+      box-shadow: 0 24px 70px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.05);
+      backdrop-filter: blur(14px);
+    }
+
+    .logo-wrap {
+      width: 82px;
+      height: 82px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(140deg, var(--green), #4a9b73);
+      box-shadow: 0 0 28px rgba(185, 242, 124, .2);
+    }
+
+    .logo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #183328;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: -5px 0 0;
+      font-size: clamp(27px, 7vw, 35px);
+      line-height: 1.05;
+      letter-spacing: -.04em;
+    }
+
+    .headline {
+      margin: 0;
+      max-width: 340px;
+      font-size: clamp(17px, 4.4vw, 20px);
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .intro {
+      margin: -5px 0 0;
+      max-width: 345px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .topics {
+      width: 100%;
+      display: grid;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .topic {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid rgba(225, 242, 229, .09);
+      border-radius: 12px;
+      background: rgba(255,255,255,.035);
+      color: #e5eee8;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .topic i {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(185,242,124,.5);
+    }
+
+    .cta {
+      width: 100%;
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 15px;
+      background: linear-gradient(100deg, #c8f58f, #9de171);
+      color: #102018;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 850;
+      letter-spacing: .015em;
+      box-shadow: 0 10px 28px rgba(148, 213, 103, .2);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cta:active { transform: scale(.985); }
+
+    .timer {
+      margin: -7px 0 0;
+      color: rgba(210, 225, 215, .58);
+      font-size: 10px;
+      letter-spacing: .02em;
+    }
+
+    .disclaimer {
+      max-width: 350px;
+      margin: -4px 0 0;
+      color: #9aada2;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .legal-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: -3px;
+    }
+
+    .legal-links button {
+      padding: 3px 0;
+      border: 0;
+      background: none;
+      color: #c1d1c6;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font: inherit;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    dialog {
+      width: min(92vw, 500px);
+      max-height: 82svh;
+      padding: 0;
+      border: 1px solid rgba(222,244,230,.18);
+      border-radius: 20px;
+      background: #10221b;
+      color: var(--text);
+      box-shadow: 0 24px 80px rgba(0,0,0,.6);
+    }
+
+    dialog::backdrop { background: rgba(0,0,0,.72); }
+
+    .modal-content {
+      max-height: 82svh;
+      overflow: auto;
+      padding: 22px;
+      text-align: left;
+    }
+
+    .modal-content h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+    }
+
+    .modal-content h3 {
+      margin: 16px 0 5px;
+      color: var(--green);
+      font-size: 13px;
+    }
+
+    .modal-content p,
+    .modal-content li {
+      color: #c2d0c7;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .modal-content ul { padding-left: 20px; }
+
+    .close {
+      position: sticky;
+      top: 0;
+      float: right;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 11px;
+      background: #183328;
+      color: white;
+      cursor: pointer;
+    }
+
+    @media (max-height: 650px) {
+      .page { gap: 8px; padding-top: 12px; padding-bottom: 12px; }
+      .logo-wrap { width: 64px; height: 64px; }
+      .topic { padding: 7px 10px; }
+      .cta { min-height: 46px; }
+      .intro { font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="logo-wrap">
+      <img class="logo" src="intra.jpg" alt="Intra Day Bulls logo"
+           onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(140deg,#c8f58f,#4a9b73)'; this.parentElement.textContent='IB'; this.parentElement.style.display='grid'; this.parentElement.style.placeItems='center'; this.parentElement.style.color='#102018'; this.parentElement.style.fontWeight='900'; this.parentElement.style.fontSize='22px';">
+    </div>
+
+    <p class="eyebrow">తెలుగులో మార్కెట్ విద్య</p>
+    <h1>INTRA DAY BULLS</h1>
+
+    <p class="headline">స్టాక్ మార్కెట్ విషయాలను సులభంగా నేర్చుకోండి</p>
+    <p class="intro">
+      మార్కెట్ ప్రాథమికాలు, చార్ట్ అవగాహన మరియు రిస్క్ మేనేజ్‌మెంట్‌పై
+      విద్యాపరమైన సమాచారాన్ని తెలుగులో తెలుసుకోండి.
+    </p>
+
+    <div class="topics" aria-label="Learning topics">
+      <div class="topic"><i></i><span>మార్కెట్ ప్రాథమికాలు &amp; ముఖ్యమైన పదాలు</span></div>
+      <div class="topic"><i></i><span>చార్ట్ రీడింగ్‌పై విద్యాపరమైన అవగాహన</span></div>
+      <div class="topic"><i></i><span>రిస్క్ మేనేజ్‌మెంట్ మరియు మార్కెట్ క్రమశిక్షణ</span></div>
+    </div>
+
+    <a class="cta" id="joinButton" href="https://t.me/+0i2nUoiES501MDg1">
+      టెలిగ్రామ్ కమ్యూనిటీలో చేరండి <span aria-hidden="true">→</span>
+    </a>
+
+    <p class="timer">5 సెకన్లలో టెలిగ్రామ్‌కు వెళ్తుంది · <span id="countdown">5</span></p>
+
+    <p class="disclaimer">
+      విద్యాపరమైన సమాచారం మాత్రమే. ఇది పెట్టుబడి సలహా లేదా కొనుగోలు/అమ్మకం సిఫార్సు కాదు.
+      స్టాక్ మార్కెట్‌లో నష్టపోయే ప్రమాదం ఉంది; నిర్ణయాలు మీ స్వంత పరిశోధనతో తీసుకోండి.
+    </p>
+
+    <nav class="legal-links" aria-label="Legal information">
+      <button type="button" data-modal="privacyModal">గోప్యత</button>
+      <button type="button" data-modal="termsModal">నిబంధనలు</button>
+      <button type="button" data-modal="disclaimerModal">డిస్క్లైమర్</button>
+    </nav>
+  </main>
+
+  <dialog id="privacyModal">
+    <div class="modal-content">
+      <button class="close" type="button" aria-label="Close">మూసివేయి</button>
+      <h2>గోప్యతా విధానం</h2>
+      <p><strong>చివరిగా నవీకరించబడింది:</strong> 27 నవంబర్ 2026</p>
+      <h3>మేము సేకరించే సమాచారం</h3>
+      <p>ఈ పేజీని సందర్శించినప్పుడు, పేజీ పనితీరు మరియు ప్రకటన కొలత కోసం Meta Pixel వంటి సాధనాలు బ్రౌజర్ లేదా పరికరానికి సంబంధించిన పరిమిత సాంకేతిక సమాచారాన్ని సేకరించవచ్చు. ఈ పేజీ ఫారమ్ ద్వారా వ్యక్తిగత వివరాలు అడగదు.</p>
+      <h3>Telegram‌కు వెళ్లడం</h3>
+      <p>CTA నొక్కినప్పుడు లేదా పేజీ టైమర్ పూర్తయినప్పుడు, మీరు Telegram‌కు వెళ్తారు. Telegram వినియోగం వారి స్వంత సేవా నిబంధనలు మరియు గోప్యతా విధానానికి లోబడి ఉంటుంది.</p>
+      <h3>కుకీలు మరియు ప్రకటన కొలత</h3>
+      <p>ప్రకటన పనితీరును కొలవడానికి లేదా సంబంధిత ప్రకటనలను చూపడానికి Meta మరియు ఇతర సేవలు కుకీలు లేదా సమాన సాంకేతికతలను ఉపయోగించవచ్చు. మీ బ్రౌజర్ సెట్టింగ్‌లలో కుకీలను నిర్వహించవచ్చు.</p>
+      <h3>సంప్రదింపు</h3>
+      <p>ఈ పేజీకి సంబంధించి గోప్యతా ప్రశ్నలు ఉంటే, Telegram కమ్యూనిటీ అడ్మిన్‌ను సంప్రదించండి. ఈ పేజీలో సంప్రదింపు వివరాలు అందించబడలేదు.</p>
+    </div>
+  </dialog>
+
+  <dialog id="termsModal">
+    <div class="modal-content">
+      <button class="close" type="button" aria-label="Close">మూసివేయి</button>
+      <h2>వినియోగ నిబంధనలు</h2>
+      <p><strong>చివరిగా నవీకరించబడింది:</strong> 27 నవంబర్ 2026</p>
+      <ul>
+        <li>ఈ పేజీ మరియు కమ్యూనిటీ కంటెంట్ సాధారణ స్టాక్ మార్కెట్ విద్య మరియు అవగాహన కోసం మాత్రమే.</li>
+        <li>కంటెంట్‌ను వ్యక్తిగత పెట్టుబడి, ఆర్థిక, పన్ను లేదా చట్టపరమైన సలహాగా పరిగణించకండి.</li>
+        <li>ఏదైనా షేర్, సెక్యూరిటీ లేదా ట్రేడింగ్ నిర్ణయం తీసుకునే ముందు మీ స్వంత పరిశోధన చేయండి; అవసరమైతే అర్హత కలిగిన నిపుణుడిని సంప్రదించండి.</li>
+        <li>మార్కెట్ సమాచారం మారవచ్చు; సమాచారం ఎల్లప్పుడూ పూర్తిగా లేదా తాజాగానే ఉంటుందని హామీ లేదు.</li>
+        <li>Telegram వంటి మూడవ పక్ష సేవలను ఉపయోగించడం వాటి స్వంత నిబంధనలకు లోబడి ఉంటుంది.</li>
+      </ul>
+      <p>ఈ పేజీని ఉపయోగించడం ద్వారా, మీరు ఈ నిబంధనలను అర్థం చేసుకుని అంగీకరిస్తున్నారు.</p>
+    </div>
+  </dialog>
+
+  <dialog id="disclaimerModal">
+    <div class="modal-content">
+      <button class="close" type="button" aria-label="Close">మూసివేయి</button>
+      <h2>రిస్క్ డిస్క్లైమర్</h2>
+      <p>Intra Day Bulls అందించే సమాచారం విద్యాపరమైన మరియు సాధారణ అవగాహన ప్రయోజనాల కోసం మాత్రమే. ఇది పెట్టుబడి సలహా, ట్రేడింగ్ సిగ్నల్, కొనుగోలు/అమ్మకం సిఫార్సు లేదా లాభ హామీ కాదు.</p>
+      <p>స్టాక్ మార్కెట్ మరియు ఇంట్రాడే ట్రేడింగ్‌లో మూలధన నష్టం సహా గణనీయమైన రిస్క్ ఉంటుంది. గత పనితీరు భవిష్యత్ ఫలితాలకు హామీ కాదు. ఏ నిర్ణయానికైనా ముందు మీ ఆర్థిక పరిస్థితి, లక్ష్యాలు మరియు రిస్క్ సామర్థ్యాన్ని పరిగణించండి.</p>
+      <p>మీ పెట్టుబడి లేదా ట్రేడింగ్ నిర్ణయాలకు మీరు మాత్రమే బాధ్యత వహిస్తారు.</p>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const telegramUrl = "https://t.me/+0i2nUoiES501MDg1";
+      const joinButton = document.getElementById("joinButton");
+      const countdown = document.getElementById("countdown");
+      let secondsLeft = 5;
+      let redirected = false;
+
+      joinButton.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        // Subscribe event fires only when the visitor clicks the CTA.
+        if (typeof window.fbq === "function") {
+          window.fbq("track", "Subscribe");
+        }
+
+        redirected = true;
+        window.location.href = telegramUrl;
+      });
+
+      const timer = window.setInterval(function () {
+        if (redirected) {
+          window.clearInterval(timer);
+          return;
+        }
+
+        secondsLeft -= 1;
+        countdown.textContent = String(Math.max(secondsLeft, 0));
+
+        if (secondsLeft <= 0) {
+          redirected = true;
+          window.clearInterval(timer);
+          // Automatic redirect intentionally fires no pixel event.
+          window.location.href = telegramUrl;
+        }
+      }, 1000);
+
+      document.querySelectorAll("[data-modal]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          document.getElementById(button.dataset.modal).showModal();
+        });
+      });
+
+      document.querySelectorAll("dialog").forEach(function (dialog) {
+        dialog.querySelector(".close").addEventListener("click", function () {
+          dialog.close();
+        });
+
+        dialog.addEventListener("click", function (event) {
+          if (event.target === dialog) dialog.close();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
