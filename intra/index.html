@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08120f">
-  <meta name="description" content="Intra Day Bulls — తెలుగులో స్టాక్ మార్కెట్ విద్య, మార్కెట్ అవగాహన మరియు ప్రాథమిక చార్ట్ లెర్నింగ్.">
+  <meta name="description" content="Intra Day Bulls — తెలుగు స్టాక్ మార్కెట్ విద్య మరియు మార్కెట్ అవగాహన.">
   <title>Intra Day Bulls | Stock Market Education</title>
 
   <!-- Meta Pixel Code -->
@@ -22,8 +22,8 @@
   </script>
   <noscript>
     <img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1508070817878154&ev=PageView&noscript=1"
-    alt="">
+      src="https://www.facebook.com/tr?id=1508070817878154&ev=PageView&noscript=1"
+      alt="">
   </noscript>
   <!-- End Meta Pixel Code -->
 
@@ -31,7 +31,6 @@
     :root {
       color-scheme: dark;
       --bg: #08120f;
-      --panel: rgba(16, 33, 27, .82);
       --text: #f4f8f5;
       --muted: #a9bbb2;
       --green: #b9f27c;
@@ -51,7 +50,8 @@
       overflow: hidden;
       display: grid;
       place-items: center;
-      padding: max(14px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+      padding: max(14px, env(safe-area-inset-top)) 16px
+               max(14px, env(safe-area-inset-bottom));
       background:
         radial-gradient(ellipse at 12% 18%, rgba(105, 166, 95, .18), transparent 38%),
         radial-gradient(ellipse at 90% 85%, rgba(42, 119, 89, .17), transparent 34%),
@@ -63,7 +63,6 @@
     .page {
       width: min(100%, 430px);
       max-height: 100%;
-      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -75,22 +74,23 @@
       background: linear-gradient(145deg, rgba(20, 41, 32, .91), rgba(10, 22, 18, .88));
       box-shadow: 0 24px 70px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.05);
       backdrop-filter: blur(14px);
+      text-align: center;
     }
 
     .logo-wrap {
       width: 82px;
       height: 82px;
       flex: 0 0 auto;
-      border-radius: 50%;
       padding: 3px;
+      border-radius: 50%;
       background: linear-gradient(140deg, var(--green), #4a9b73);
       box-shadow: 0 0 28px rgba(185, 242, 124, .2);
     }
 
     .logo {
+      display: block;
       width: 100%;
       height: 100%;
-      display: block;
       border-radius: 50%;
       object-fit: cover;
       background: #183328;
@@ -113,16 +113,16 @@
     }
 
     .headline {
-      margin: 0;
       max-width: 340px;
+      margin: 0;
       font-size: clamp(17px, 4.4vw, 20px);
       line-height: 1.45;
       font-weight: 650;
     }
 
     .intro {
-      margin: -5px 0 0;
       max-width: 345px;
+      margin: -5px 0 0;
       color: var(--muted);
       font-size: 13px;
       line-height: 1.6;
@@ -163,16 +163,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 12px 16px;
+      gap: 7px;
+      padding: 12px 14px;
       border: 0;
       border-radius: 15px;
       background: linear-gradient(100deg, #c8f58f, #9de171);
       color: #102018;
       text-decoration: none;
-      font-size: 14px;
+      font-size: clamp(11px, 3.2vw, 14px);
       font-weight: 850;
-      letter-spacing: .015em;
+      letter-spacing: .01em;
       box-shadow: 0 10px 28px rgba(148, 213, 103, .2);
       -webkit-tap-highlight-color: transparent;
     }
@@ -272,18 +272,18 @@
       .cta { min-height: 46px; }
       .intro { font-size: 12px; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; }
-    }
   </style>
 </head>
 
 <body>
   <main class="page">
     <div class="logo-wrap">
-      <img class="logo" src="intra.jpg" alt="Intra Day Bulls logo"
-           onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(140deg,#c8f58f,#4a9b73)'; this.parentElement.textContent='IB'; this.parentElement.style.display='grid'; this.parentElement.style.placeItems='center'; this.parentElement.style.color='#102018'; this.parentElement.style.fontWeight='900'; this.parentElement.style.fontSize='22px';">
+      <img
+        class="logo"
+        src="intra.jpg"
+        alt="Intra Day Bulls logo"
+        onerror="this.style.display='none'; this.parentElement.textContent='IB'; this.parentElement.style.display='grid'; this.parentElement.style.placeItems='center'; this.parentElement.style.color='#102018'; this.parentElement.style.fontWeight='900'; this.parentElement.style.fontSize='22px';"
+      >
     </div>
 
     <p class="eyebrow">తెలుగులో మార్కెట్ విద్య</p>
@@ -302,10 +302,13 @@
     </div>
 
     <a class="cta" id="joinButton" href="https://t.me/+0i2nUoiES501MDg1">
-      టెలిగ్రామ్ కమ్యూనిటీలో చేరండి <span aria-hidden="true">→</span>
+      JOIN FREE TELEGRAM CHANNEL · ఉచితంగా చేరండి
+      <span aria-hidden="true">→</span>
     </a>
 
-    <p class="timer">5 సెకన్లలో టెలిగ్రామ్‌కు వెళ్తుంది · <span id="countdown">5</span></p>
+    <p class="timer">
+      5 సెకన్లలో Telegram‌కు వెళ్తుంది · <span id="countdown">5</span>
+    </p>
 
     <p class="disclaimer">
       విద్యాపరమైన సమాచారం మాత్రమే. ఇది పెట్టుబడి సలహా లేదా కొనుగోలు/అమ్మకం సిఫార్సు కాదు.
@@ -321,30 +324,34 @@
 
   <dialog id="privacyModal">
     <div class="modal-content">
-      <button class="close" type="button" aria-label="Close">మూసివేయి</button>
+      <button class="close" type="button">మూసివేయి</button>
       <h2>గోప్యతా విధానం</h2>
       <p><strong>చివరిగా నవీకరించబడింది:</strong> 27 నవంబర్ 2026</p>
+
       <h3>మేము సేకరించే సమాచారం</h3>
-      <p>ఈ పేజీని సందర్శించినప్పుడు, పేజీ పనితీరు మరియు ప్రకటన కొలత కోసం Meta Pixel వంటి సాధనాలు బ్రౌజర్ లేదా పరికరానికి సంబంధించిన పరిమిత సాంకేతిక సమాచారాన్ని సేకరించవచ్చు. ఈ పేజీ ఫారమ్ ద్వారా వ్యక్తిగత వివరాలు అడగదు.</p>
+      <p>పేజీ పనితీరు మరియు ప్రకటనల కొలత కోసం Meta Pixel వంటి సాధనాలు బ్రౌజర్ లేదా పరికరానికి సంబంధించిన పరిమిత సాంకేతిక సమాచారాన్ని సేకరించవచ్చు. ఈ పేజీ ఫారమ్ ద్వారా వ్యక్తిగత వివరాలు అడగదు.</p>
+
       <h3>Telegram‌కు వెళ్లడం</h3>
       <p>CTA నొక్కినప్పుడు లేదా పేజీ టైమర్ పూర్తయినప్పుడు, మీరు Telegram‌కు వెళ్తారు. Telegram వినియోగం వారి స్వంత సేవా నిబంధనలు మరియు గోప్యతా విధానానికి లోబడి ఉంటుంది.</p>
+
       <h3>కుకీలు మరియు ప్రకటన కొలత</h3>
       <p>ప్రకటన పనితీరును కొలవడానికి లేదా సంబంధిత ప్రకటనలను చూపడానికి Meta మరియు ఇతర సేవలు కుకీలు లేదా సమాన సాంకేతికతలను ఉపయోగించవచ్చు. మీ బ్రౌజర్ సెట్టింగ్‌లలో కుకీలను నిర్వహించవచ్చు.</p>
+
       <h3>సంప్రదింపు</h3>
-      <p>ఈ పేజీకి సంబంధించి గోప్యతా ప్రశ్నలు ఉంటే, Telegram కమ్యూనిటీ అడ్మిన్‌ను సంప్రదించండి. ఈ పేజీలో సంప్రదింపు వివరాలు అందించబడలేదు.</p>
+      <p>గోప్యతకు సంబంధించిన ప్రశ్నల కోసం Telegram కమ్యూనిటీ అడ్మిన్‌ను సంప్రదించండి.</p>
     </div>
   </dialog>
 
   <dialog id="termsModal">
     <div class="modal-content">
-      <button class="close" type="button" aria-label="Close">మూసివేయి</button>
+      <button class="close" type="button">మూసివేయి</button>
       <h2>వినియోగ నిబంధనలు</h2>
       <p><strong>చివరిగా నవీకరించబడింది:</strong> 27 నవంబర్ 2026</p>
       <ul>
         <li>ఈ పేజీ మరియు కమ్యూనిటీ కంటెంట్ సాధారణ స్టాక్ మార్కెట్ విద్య మరియు అవగాహన కోసం మాత్రమే.</li>
         <li>కంటెంట్‌ను వ్యక్తిగత పెట్టుబడి, ఆర్థిక, పన్ను లేదా చట్టపరమైన సలహాగా పరిగణించకండి.</li>
-        <li>ఏదైనా షేర్, సెక్యూరిటీ లేదా ట్రేడింగ్ నిర్ణయం తీసుకునే ముందు మీ స్వంత పరిశోధన చేయండి; అవసరమైతే అర్హత కలిగిన నిపుణుడిని సంప్రదించండి.</li>
-        <li>మార్కెట్ సమాచారం మారవచ్చు; సమాచారం ఎల్లప్పుడూ పూర్తిగా లేదా తాజాగానే ఉంటుందని హామీ లేదు.</li>
+        <li>ఏదైనా పెట్టుబడి లేదా ట్రేడింగ్ నిర్ణయం తీసుకునే ముందు మీ స్వంత పరిశోధన చేయండి; అవసరమైతే అర్హత కలిగిన నిపుణుడిని సంప్రదించండి.</li>
+        <li>మార్కెట్ సమాచారం మారవచ్చు. సమాచారం ఎల్లప్పుడూ పూర్తిగా లేదా తాజాగా ఉంటుందని హామీ లేదు.</li>
         <li>Telegram వంటి మూడవ పక్ష సేవలను ఉపయోగించడం వాటి స్వంత నిబంధనలకు లోబడి ఉంటుంది.</li>
       </ul>
       <p>ఈ పేజీని ఉపయోగించడం ద్వారా, మీరు ఈ నిబంధనలను అర్థం చేసుకుని అంగీకరిస్తున్నారు.</p>
@@ -353,7 +360,7 @@
 
   <dialog id="disclaimerModal">
     <div class="modal-content">
-      <button class="close" type="button" aria-label="Close">మూసివేయి</button>
+      <button class="close" type="button">మూసివేయి</button>
       <h2>రిస్క్ డిస్క్లైమర్</h2>
       <p>Intra Day Bulls అందించే సమాచారం విద్యాపరమైన మరియు సాధారణ అవగాహన ప్రయోజనాల కోసం మాత్రమే. ఇది పెట్టుబడి సలహా, ట్రేడింగ్ సిగ్నల్, కొనుగోలు/అమ్మకం సిఫార్సు లేదా లాభ హామీ కాదు.</p>
       <p>స్టాక్ మార్కెట్ మరియు ఇంట్రాడే ట్రేడింగ్‌లో మూలధన నష్టం సహా గణనీయమైన రిస్క్ ఉంటుంది. గత పనితీరు భవిష్యత్ ఫలితాలకు హామీ కాదు. ఏ నిర్ణయానికైనా ముందు మీ ఆర్థిక పరిస్థితి, లక్ష్యాలు మరియు రిస్క్ సామర్థ్యాన్ని పరిగణించండి.</p>
